@@ -7,8 +7,6 @@
     <meta name="description" content="Ferramenta profissional para criar gráficos a partir de planilhas Excel e CSV">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Archivo:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Archivo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -26,7 +24,7 @@
         }
 
         body {
-            font-family: 'Archivo', sans-serif;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             background: linear-gradient(135deg, var(--gray-verylight) 0%, var(--white) 100%);
             min-height: 100vh;
             padding: 2rem;
@@ -42,12 +40,27 @@
             text-align: center;
             margin-bottom: 3rem;
             padding: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .brand {
-            font-family: 'DM Serif Display', serif;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 3.5rem;
-            font-weight: 400;
+            font-weight: 700;
             color: var(--black);
             letter-spacing: -0.02em;
             margin-bottom: 0.5rem;
@@ -95,11 +108,11 @@
         }
 
         .control-panel h2 {
-            font-family: 'DM Serif Display', serif;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 1.8rem;
             margin-bottom: 1.5rem;
             color: var(--black);
-            font-weight: 400;
+            font-weight: 700;
         }
 
         .step-indicator {
@@ -262,21 +275,28 @@
 
         input[type="text"],
         textarea,
-        select {
+        select,
+        input[type="color"] {
             width: 100%;
             padding: 0.85rem;
             border: 2px solid var(--gray-light);
             border-radius: 8px;
-            font-family: 'Archivo', sans-serif;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 0.95rem;
             color: var(--black);
             background: var(--white);
             transition: all 0.3s ease;
         }
 
+        input[type="color"] {
+            height: 50px;
+            cursor: pointer;
+        }
+
         input[type="text"]:focus,
         textarea:focus,
-        select:focus {
+        select:focus,
+        input[type="color"]:focus {
             outline: none;
             border-color: var(--black);
             box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
@@ -296,7 +316,7 @@
             color: var(--white);
             border: none;
             border-radius: 8px;
-            font-family: 'Archivo', sans-serif;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 0.95rem;
             font-weight: 600;
             text-transform: uppercase;
@@ -344,10 +364,11 @@
         }
 
         .placeholder h3 {
-            font-family: 'DM Serif Display', serif;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 2rem;
             margin-bottom: 0.5rem;
             color: var(--gray-dark);
+            font-weight: 700;
         }
 
         .placeholder p {
@@ -386,8 +407,9 @@
         }
 
         .chart-slide-number {
-            font-family: 'DM Serif Display', serif;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 1.2rem;
+            font-weight: 700;
             color: var(--gray-medium);
         }
 
@@ -419,10 +441,10 @@
         }
 
         .brand-small {
-            font-family: 'DM Serif Display', serif;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 1.2rem;
+            font-weight: 700;
             color: var(--black);
-            font-weight: 400;
         }
 
         .export-all {
@@ -434,7 +456,7 @@
             color: var(--white);
             border: none;
             border-radius: 50px;
-            font-family: 'Archivo', sans-serif;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
@@ -491,8 +513,11 @@
 <body>
     <div class="container">
         <header>
-            <h1 class="brand">Independent Brazil</h1>
-            <p class="tagline">Gerador de Gráficos Profissionais</p>
+            <img src="data:image/webp;base64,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" alt="Independent Brazil Logo" class="logo">
+            <div class="header-content">
+                <h1 class="brand">Independent Brazil</h1>
+                <p class="tagline">Gerador de Gráficos Profissionais</p>
+            </div>
         </header>
 
         <div class="main-layout">
@@ -595,6 +620,12 @@
                             <option value="NONE">Sem unidade</option>
                         </select>
                     </div>
+
+                    <div class="form-group">
+                        <label>Cor das Barras</label>
+                        <input type="color" id="barColor" value="#000000">
+                        <div class="hint">Escolha a cor para as barras</div>
+                    </div>
                 </div>
 
                 <!-- PASSO 4B: Configuração para Colunas + Linha -->
@@ -632,6 +663,17 @@
                             <option value="min">Mínimo</option>
                         </select>
                     </div>
+
+                    <div class="form-group">
+                        <label>Cor das Barras</label>
+                        <input type="color" id="barLineColorBars" value="#000000">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cor da Linha</label>
+                        <input type="color" id="barLineColorLine" value="#808080">
+                        <div class="hint">Escolha as cores para barras e linha</div>
+                    </div>
                 </div>
 
                 <!-- PASSO 4C: Configuração para Pizza -->
@@ -660,6 +702,21 @@
                             <option value="avg">Média</option>
                             <option value="count">Contagem</option>
                         </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Esquema de Cores</label>
+                        <select id="pieColorScheme">
+                            <option value="grayscale">Escala de Cinza</option>
+                            <option value="custom">Personalizado</option>
+                        </select>
+                        <div class="hint">Escala de cinza ou escolha suas cores</div>
+                    </div>
+
+                    <div class="form-group" id="pieCustomColors" style="display: none;">
+                        <label>Cores Personalizadas (separe por vírgula)</label>
+                        <input type="text" id="pieColors" placeholder="#000000, #808080, #c0c0c0">
+                        <div class="hint">Ex: #FF0000, #00FF00, #0000FF</div>
                     </div>
                 </div>
 
@@ -699,6 +756,16 @@
             document.getElementById('chartType').addEventListener('change', handleChartTypeChange);
             document.getElementById('addChartBtn').addEventListener('click', addChart);
             document.getElementById('exportAllBtn').addEventListener('click', exportAllCharts);
+            
+            // Event listener para mostrar/ocultar cores personalizadas
+            document.getElementById('pieColorScheme').addEventListener('change', function() {
+                const customColors = document.getElementById('pieCustomColors');
+                if (this.value === 'custom') {
+                    customColors.style.display = 'block';
+                } else {
+                    customColors.style.display = 'none';
+                }
+            });
             
             const uploadLabel = document.getElementById('fileUploadLabel');
             uploadLabel.addEventListener('dragover', (e) => {
@@ -823,12 +890,13 @@
             console.log('📊 Adicionando gráfico...');
             const title = document.getElementById('chartTitle').value;
             const type = document.getElementById('chartType').value;
-            let labels, datasets;
+            let labels, datasets, colors = null;
 
             if (type === 'bar' || type === 'horizontalBar' || type === 'line') {
                 const xCol = parseInt(document.getElementById('barAxisX').value);
                 const yCol = parseInt(document.getElementById('barAxisY').value);
                 const agg = document.getElementById('barAggregation').value;
+                colors = document.getElementById('barColor').value;
 
                 if (isNaN(xCol) || isNaN(yCol)) {
                     alert('Selecione todas as colunas necessárias!');
@@ -859,6 +927,10 @@
                 const y1Col = parseInt(document.getElementById('barLineY1').value);
                 const y2Col = parseInt(document.getElementById('barLineY2').value);
                 const agg = document.getElementById('barLineAggregation').value;
+                colors = {
+                    bar: document.getElementById('barLineColorBars').value,
+                    line: document.getElementById('barLineColorLine').value
+                };
 
                 if (isNaN(xCol) || isNaN(y1Col) || isNaN(y2Col)) {
                     alert('Selecione todas as colunas necessárias!');
@@ -900,6 +972,14 @@
                 const catCol = parseInt(document.getElementById('pieCategory').value);
                 const valCol = parseInt(document.getElementById('pieValue').value);
                 const totalFunc = document.getElementById('pieTotal').value;
+                const colorScheme = document.getElementById('pieColorScheme').value;
+                
+                if (colorScheme === 'custom') {
+                    const customColorsInput = document.getElementById('pieColors').value;
+                    colors = customColorsInput.split(',').map(c => c.trim());
+                } else {
+                    colors = grayScale;
+                }
 
                 if (isNaN(catCol) || isNaN(valCol)) {
                     alert('Selecione todas as colunas necessárias!');
@@ -926,7 +1006,7 @@
                 }];
             }
 
-            createChartSlide(title, type, labels, datasets);
+            createChartSlide(title, type, labels, datasets, colors);
             
             document.getElementById('placeholder').style.display = 'none';
             document.getElementById('exportAllBtn').classList.add('visible');
@@ -939,7 +1019,7 @@
             console.log('✅ Gráfico adicionado! Pronto para o próximo.');
         }
 
-        function createChartSlide(title, type, labels, datasets) {
+        function createChartSlide(title, type, labels, datasets, colors) {
             chartCounter++;
             const slideId = `chart-slide-${chartCounter}`;
             const canvasId = `chart-canvas-${chartCounter}`;
@@ -967,20 +1047,31 @@
             document.getElementById('chartsPresentation').appendChild(slide);
 
             const ctx = document.getElementById(canvasId).getContext('2d');
-            const chartConfig = createChartConfig(type, title, labels, datasets);
+            const chartConfig = createChartConfig(type, title, labels, datasets, colors);
             const chart = new Chart(ctx, chartConfig);
 
             charts.push({ id: chartId, chart: chart, canvasId: canvasId, title: title });
             console.log('✅ Gráfico criado:', chartId);
         }
 
-        function createChartConfig(type, title, labels, datasets) {
+        function createChartConfig(type, title, labels, datasets, colors) {
             const isBarLine = type === 'barLine';
             const actualType = type === 'horizontalBar' ? 'bar' : (isBarLine ? 'bar' : type);
             const isHorizontal = type === 'horizontalBar';
 
             const processedDatasets = datasets.map((ds, index) => {
-                const color = grayScale[index % grayScale.length];
+                let color;
+                
+                // Definir cor baseada no tipo e nas cores fornecidas
+                if (type === 'pie' || type === 'doughnut') {
+                    color = colors && colors.length > 0 ? colors[index % colors.length] : grayScale[index % grayScale.length];
+                } else if (isBarLine && index === datasets.length - 1) {
+                    color = colors && colors.line ? colors.line : grayScale[index % grayScale.length];
+                } else if (isBarLine && index === 0) {
+                    color = colors && colors.bar ? colors.bar : grayScale[index % grayScale.length];
+                } else {
+                    color = colors || grayScale[index % grayScale.length];
+                }
                 
                 if (isBarLine && index === datasets.length - 1) {
                     return {
@@ -1018,7 +1109,7 @@
                     return {
                         label: ds.label,
                         data: ds.data,
-                        backgroundColor: grayScale,
+                        backgroundColor: colors && colors.length > 0 ? colors : grayScale,
                         borderColor: '#ffffff',
                         borderWidth: 2
                     };
@@ -1049,8 +1140,8 @@
                             text: title,
                             font: {
                                 size: 26,
-                                family: "'DM Serif Display', serif",
-                                weight: '400'
+                                family: "'Helvetica Neue', Helvetica, Arial, sans-serif",
+                                weight: '700'
                             },
                             color: '#000000',
                             padding: 25
@@ -1061,7 +1152,7 @@
                             labels: {
                                 font: {
                                     size: 13,
-                                    family: "'Archivo', sans-serif"
+                                    family: "'Helvetica Neue', Helvetica, Arial, sans-serif"
                                 },
                                 color: '#3a3a3a',
                                 padding: 20,
@@ -1073,12 +1164,12 @@
                             backgroundColor: 'rgba(0, 0, 0, 0.9)',
                             titleFont: {
                                 size: 14,
-                                family: "'Archivo', sans-serif",
+                                family: "'Helvetica Neue', Helvetica, Arial, sans-serif",
                                 weight: '600'
                             },
                             bodyFont: {
                                 size: 13,
-                                family: "'Archivo', sans-serif"
+                                family: "'Helvetica Neue', Helvetica, Arial, sans-serif"
                             },
                             padding: 12,
                             cornerRadius: 8,
@@ -1088,26 +1179,26 @@
                     scales: (type === 'pie' || type === 'doughnut') ? {} : {
                         x: {
                             grid: {
-                                color: '#e8e8e8',
+                                display: false,
                                 drawBorder: false
                             },
                             ticks: {
                                 font: {
                                     size: 11,
-                                    family: "'Archivo', sans-serif"
+                                    family: "'Helvetica Neue', Helvetica, Arial, sans-serif"
                                 },
                                 color: '#808080'
                             }
                         },
                         y: {
                             grid: {
-                                color: '#e8e8e8',
+                                display: false,
                                 drawBorder: false
                             },
                             ticks: {
                                 font: {
                                     size: 11,
-                                    family: "'Archivo', sans-serif"
+                                    family: "'Helvetica Neue', Helvetica, Arial, sans-serif"
                                 },
                                 color: '#808080'
                             }
