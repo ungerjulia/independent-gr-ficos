@@ -1,8 +1,8 @@
-# 📊 Independente Brazil - Gerador de Gráficos Profissionais
+# 📊 Independent Brazil - Gerador de Gráficos Profissionais
 
 Ferramenta web para criar gráficos profissionais a partir de planilhas Excel e CSV.
 
-![Independente Brazil](https://img.shields.io/badge/Made%20with-Chart.js-FF6384?style=for-the-badge&logo=chart.js&logoColor=white)
+![Independent Brazil](https://img.shields.io/badge/Made%20with-Chart.js-FF6384?style=for-the-badge&logo=chart.js&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 ## ✨ Funcionalidades
@@ -65,4 +65,4 @@ Contribuições são bem-vindas! Abra uma issue ou pull request.
 
 ---
 
-**Desenvolvido para Independente Brazil** 🇧🇷
+**Desenvolvido para Independent Brazil** 🇧🇷
