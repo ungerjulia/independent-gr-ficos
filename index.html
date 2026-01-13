@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Independente Brazil - Gerador de Gráficos Pro</title>
+    <title>Independent Brazil - Gerador de Gráficos Pro</title>
     <meta name="description" content="Ferramenta profissional para criar gráficos a partir de planilhas Excel e CSV">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -491,7 +491,7 @@
 <body>
     <div class="container">
         <header>
-            <h1 class="brand">Independente Brazil</h1>
+            <h1 class="brand">Independent Brazil</h1>
             <p class="tagline">Gerador de Gráficos Profissionais</p>
         </header>
 
@@ -959,7 +959,7 @@
                 <div class="chart-container">
                     <canvas id="${canvasId}"></canvas>
                     <div class="chart-footer">
-                        <span class="brand-small">INDEPENDENTE BRAZIL</span>
+                        <span class="brand-small">INDEPENDENT BRAZIL</span>
                     </div>
                 </div>
             `;
@@ -1128,7 +1128,7 @@
             try {
                 const url = canvas.toDataURL('image/png');
                 const link = document.createElement('a');
-                link.download = `${title.replace(/[^a-z0-9]/gi, '_')}_independente_brazil.png`;
+                link.download = `${title.replace(/[^a-z0-9]/gi, '_')}_independent_brazil.png`;
                 link.href = url;
                 document.body.appendChild(link);
                 link.click();
